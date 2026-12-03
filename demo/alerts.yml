@@ -1,0 +1,17 @@
+groups:
+  - name: demo
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} on {{ $labels.instance }} is down"
+      - alert: HighQueryLoad
+        expr: sum(rate(prometheus_http_requests_total[1m])) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Prometheus is serving more than 1 request per second"
